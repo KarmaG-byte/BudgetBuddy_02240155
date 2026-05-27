@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Budget Buddy &#8212; Personal Budget Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Budget Buddy</h1>
+    <p class="tagline">Track income and expenses quickly &#8212; no accounts, just you.</p>
+  </header>
+
+  <!-- Landing screen -->
+  <div id="landing">
+    <div class="landing-wrap">
+      <section class="card landing-card">
+        <h2>Who&#8217;s budgeting today?</h2>
+        <div class="name-entry">
+          <input type="text" id="user-name-input" placeholder="Enter your name" maxlength="50" />
+          <button id="add-user-btn" class="btn primary" type="button">Add Name</button>
+        </div>
+        <span class="error" id="name-error" aria-live="polite"></span>
+        <div id="user-list" class="user-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Tracker screen (shown after selecting a user) -->
+  <div id="tracker" hidden>
+    <div class="tracker-nav">
+      <button id="back-btn" class="btn" type="button">&#8592; Back</button>
+      <span id="current-user" class="user-title"></span>
+    </div>
+
+    <main class="container">
+      <section class="card form-card" aria-labelledby="add-transaction-heading">
+        <h2 id="add-transaction-heading">Add Transaction</h2>
+        <form id="transaction-form" novalidate>
+          <div class="field">
+            <label for="description">Description</label>
+            <input type="text" id="description" name="description" required maxlength="100" />
+            <span class="error" id="description-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field two-col">
+            <div>
+              <label for="amount">Amount</label>
+              <input type="number" step="0.01" id="amount" name="amount" required />
+              <span class="error" id="amount-error" aria-live="polite"></span>
+            </div>
+            <div>
+              <label for="type">Type</label>
+              <select id="type" name="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field two-col">
+            <div>
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option value="general">General</option>
+                <option value="food">Food</option>
+                <option value="transport">Transport</option>
+                <option value="salary">Salary</option>
+                <option value="entertainment">Entertainment</option>
+              </select>
+            </div>
+            <div>
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Add</button>
+            <button type="button" id="clear-btn" class="btn">Clear All</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card ledger-card" aria-labelledby="ledger-heading">
+        <div class="section-header">
+          <h2 id="ledger-heading">Transactions</h2>
+          <button id="chart-btn" class="btn" type="button">Monthly Chart</button>
+        </div>
+
+        <div class="controls">
+          <label for="filter-type">Filter</label>
+          <select id="filter-type">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+
+          <label for="search">Search</label>
+          <input id="search" placeholder="Search description or category" />
+        </div>
+
+        <ul id="transactions-list" class="transactions-list" aria-live="polite"></ul>
+      </section>
+
+      <aside class="card summary-card" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary</h2>
+        <dl>
+          <dt>Total Income</dt>
+          <dd id="total-income">Nu 0.00</dd>
+          <dt>Total Expense</dt>
+          <dd id="total-expense">Nu 0.00</dd>
+          <dt>Balance</dt>
+          <dd id="balance">Nu 0.00</dd>
+        </dl>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Monthly expenses chart modal -->
+  <div id="chart-modal" class="modal-overlay" hidden>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="chart-title">Daily Expenses</h3>
+        <button id="close-chart-btn" class="btn" type="button">&#x2715;</button>
+      </div>
+      <canvas id="expense-chart"></canvas>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>karmagaley CTE204 @2026</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

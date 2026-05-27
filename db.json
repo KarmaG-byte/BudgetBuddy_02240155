@@ -1,0 +1,54 @@
+{
+  "users": [
+    {
+      "name": "Karma",
+      "transactions": [
+        {
+          "id": "mpkyp4x72uet",
+          "description": "Salary",
+          "amount": 20000,
+          "type": "income",
+          "category": "salary",
+          "date": "2026-05-01"
+        },
+        {
+          "id": "mpkypi3kfc1k",
+          "description": "Haircut",
+          "amount": 200,
+          "type": "expense",
+          "category": "general",
+          "date": "2026-05-25"
+        },
+        {
+          "id": "mpkyq9jclgbr",
+          "description": "Eat Outside",
+          "amount": 400,
+          "type": "expense",
+          "category": "entertainment",
+          "date": "2026-05-25"
+        }
+      ]
+    },
+    {
+      "name": "phuntsho",
+      "transactions": [
+        {
+          "id": "mpns7mw4jijl",
+          "description": "Pocket Money",
+          "amount": 2000,
+          "type": "income",
+          "category": "salary",
+          "date": "2026-05-27"
+        },
+        {
+          "id": "mpns7tahz4pv",
+          "description": "Haircut",
+          "amount": 200,
+          "type": "expense",
+          "category": "general",
+          "date": "2026-05-27"
+        }
+      ]
+    }
+  ]
+}
